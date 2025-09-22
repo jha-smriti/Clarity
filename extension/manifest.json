@@ -1,0 +1,43 @@
+{
+  "manifest_version": 3,
+  "name": "Clarity",
+  "description": "On-device AI reading & comprehension assistant: summarize, simplify, and explain any page privately.",
+  "version": "0.1.0",
+  "action": {
+    "default_title": "Clarity",
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "scripting",
+    "activeTab",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "icons": {
+    "16": "assets/icon16.png",
+    "32": "assets/icon32.png",
+    "48": "assets/icon48.png",
+    "128": "assets/icon128.png"
+  },
+  "commands": {
+    "clarity_summarize": {
+      "suggested_key": {"default": "Ctrl+Shift+S"},
+      "description": "Summarize current page"
+    },
+    "clarity_simplify": {
+      "suggested_key": {"default": "Ctrl+Shift+L"},
+      "description": "Simplify (easy language) current page"
+    },
+    "clarity_explain": {
+      "suggested_key": {"default": "Ctrl+Shift+Q"},
+      "description": "Ask a question about selected text"
+    }
+  }
+}

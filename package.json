@@ -1,0 +1,14 @@
+{
+  "name": "clarity-extension-tooling",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "scripts": {
+    "icons": "node scripts/generate-icons.mjs",
+    "prepare": "npm run icons",
+    "prepack": "npm run icons"
+  },
+  "devDependencies": {
+    "sharp": "^0.33.2"
+  }
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clarity</title>
+  <link rel="stylesheet" href="styles/popup.css" />
+</head>
+<body>
+  <header>
+    <h1>Clarity</h1>
+    <nav class="modes" role="tablist" aria-label="Modes">
+      <button role="tab" aria-selected="true" data-mode="summarize" id="tab-sum">Summarize</button>
+      <button role="tab" aria-selected="false" data-mode="simplify" id="tab-simplify">Simplify</button>
+      <button role="tab" aria-selected="false" data-mode="explain" id="tab-explain">Ask</button>
+    </nav>
+  </header>
+  <main>
+    <section id="controls">
+      <div id="simplifyLevelWrap" hidden>
+        <label for="simplifyLevel" style="display:block;font-size:11px;margin:0 0 4px;color:var(--text-dim)">Simplification Level</label>
+        <select id="simplifyLevel" style="width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--border);background:var(--panel);color:var(--text);font-size:12px">
+          <option value="basic">Basic</option>
+          <option value="moderate">Moderate</option>
+          <option value="aggressive">Aggressive</option>
+        </select>
+      </div>
+      <textarea id="questionInput" placeholder="Ask a question about the page or selected text" rows="2" hidden></textarea>
+      <div class="actions">
+        <button id="runBtn" aria-live="polite">Run</button>
+        <button id="copyBtn" disabled>Copy</button>
+      </div>
+    </section>
+    <section id="status" aria-live="polite" class="status"></section>
+    <section id="output" class="output" tabindex="0" aria-label="Result"></section>
+    <details id="historyPanel" style="margin-top:4px;">
+      <summary style="cursor:pointer;font-size:12px;color:var(--text-dim);outline:none">Recent Results</summary>
+      <ul id="historyList" style="list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:6px;font-size:12px;max-height:140px;overflow:auto"></ul>
+    </details>
+  </main>
+  <footer>
+    <small>On-device • Private • beta 0.1.0</small>
+  </footer>
+  <script type="module" src="src/popup.js"></script>
+</body>
+</html>
